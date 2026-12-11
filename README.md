@@ -1,58 +1,90 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Unit Converter — Aplikasi Konversi Satuan Berbasis Laravel
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web konversi satuan untuk kategori **Panjang (`length`)**, **Berat (`weight`)**, dan **Suhu (`temperature`)** yang dibangun menggunakan framework Laravel dengan pemrosesan sisi server, arsitektur berlapis (`Route`, `Form Request`, `Controller`, `Service`, dan `Blade`), validasi satuan dan batas fisik, serta pengujian otomatis.
 
-## About Laravel
+- **Repositori Kode Sumber**: `https://github.com/nazmutoriqq/Unit-Converter`
+- **URL Aplikasi Publik**: `https://unit-converter-production-6840f1fe.up.railway.app/`
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Tangkapan Layar Aplikasi
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+![Halaman Utama Unit Converter](app/Services/docs/beranda.png)
+![Halaman Konversi Panjang](app/Services/docs/halaman%20panjang.png)
+![Halaman Konversi Berat](app/Services/docs/halaman%20berat.png)
+![Halaman Konversi Suhu](app/Services/docs/halaman%20suhu.png)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## 1. Fungsi Aplikasi dan Fitur Utama
 
-## Learning Laravel
+- **Konversi Multi-Kategori**: Mendukung konversi untuk kategori `length`, `weight`, dan `temperature` dengan daftar satuan terstruktur yang dikelola melalui `UnitConverterService::getSupportedCategories()`.
+- **Kalkulasi Berbasis Satuan Dasar dan Suhu**:
+  - Kategori `length` dikonversi melalui satuan dasar meter (`m`).
+  - Kategori `weight` dikonversi melalui satuan dasar kilogram (`kg`).
+  - Kategori `temperature` dikonversi melalui skala Celsius (`celsius`, `fahrenheit`, dan `kelvin`).
+- **Validasi Kategori dan Satuan**: `UnitConverterService::validateUnits()` melempar `InvalidArgumentException` apabila kategori, satuan asal (`fromUnit`), atau satuan tujuan (`toUnit`) tidak sesuai dengan kategori yang dipilih.
+- **Pemformatan Hasil Presisi**: `UnitConverterService::formatResult($value, $precision = 6)` membulatkan nilai keluaran menggunakan `round($value, $precision)` dengan presisi bawaan 6 angka desimal.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## 2. Kategori dan Satuan yang Tersedia
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+| Kategori | Kode Kategori | Satuan yang Tersedia | Faktor / Skala Acuan |
+|---|---|---|---|
+| **Panjang** | `length` | `mm`, `cm`, `m`, `km`, `inch`, `foot`, `yard`, `mile` | Basis `m` (`1.0`), `km` = `1000.0`, `inch` = `0.0254`, `foot` = `0.3048`, `yard` = `0.9144`, `mile` = `1609.344` |
+| **Berat** | `weight` | `mg`, `g`, `kg`, `ounce`, `pound` | Basis `kg` (`1.0`), `ounce` = `0.028349523125`, `pound` = `0.45359237` |
+| **Suhu** | `temperature` | `celsius`, `fahrenheit`, `kelvin` | Transformasi melalui `celsius` (`K = C + 273.15`, `F = (C * 9/5) + 32`) |
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## 3. Teknologi dan Versi
 
-## Agentic Development
+| Komponen | Teknologi / Paket | Persyaratan / Batas di Konfigurasi | Versi Aktual Terverifikasi |
+|---|---|---|---|
+| **Bahasa Pemrograman** | PHP | `^8.4` (`config.platform.php`: `8.5.0`) | `8.5.0` |
+| **Backend Framework** | `laravel/framework` | `^13.17` | `13.46.0` |
+| **Manajer Paket PHP** | Composer | Bawaan lingkungan | `2.11.4` |
+| **Runtime Frontend** | Node.js | ESM (`"type": "module"`) | `v26.5.1` |
+| **Frontend & CSS** | `vite` (`^8.0.0`), `tailwindcss` (`^4.0.0`), `@tailwindcss/vite` (`^4.0.0`), `laravel-vite-plugin` (`^3.1`) | Terkelola via `package.json` | Terpasang di `node_modules` |
+| **Pengujian Otomatis** | `phpunit/phpunit` | `^12.5.12` | Terpasang via Composer |
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## 4. Langkah Instalasi
 
-```bash
-composer require laravel/boost --dev
+1. **Unduh repositori proyek**:
+   ```bash
+   git clone [https://github.com/nazmutoriqq/Unit-Converter.git](https://github.com/nazmutoriqq/Unit-Converter.git)
+   cd Unit-Converter
 
-php artisan boost:install
-```
+Pasang dependensi PHP dan frontend:
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Bash
+composer install
+npm install
+Siapkan berkas konfigurasi lingkungan (.env) dan kunci aplikasi:
 
-## Contributing
+Bash
+cp .env.example .env
+php artisan key:generate
+(Pada Windows PowerShell, gunakan perintah Copy-Item .env.example .env).
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Kompilasi aset frontend melalui Vite:
 
-## Code of Conduct
+Bash
+npm run build
+5. Cara Menjalankan Aplikasi
+Menjalankan server pengembangan Laravel:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Bash
+php artisan serve
+Menjalankan server PHP dan Vite bersamaan (sesuai skrip composer dev):
 
-## Security Vulnerabilities
+Bash
+composer dev
+Menjalankan Vite dev server saja:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Bash
+npm run dev
+6. Cara Menguji Aplikasi
+Jalankan pengujian otomatis proyek menggunakan perintah berikut:
 
-## License
+Bash
+composer test
+atau secara langsung melalui Artisan:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Bash
+php artisan test
+
+*Catatan kecil dari tampilan VS Code kamu:* di screenshot terlihat folder `docs` berada di `app/Services/docs/` dengan nama file `beranda.png`, `halaman panjang.png`, `halaman berat.png`, dan `halaman suhu.png`—tautan gambar di atas sudah disesuaikan dengan lokasi dan nama file tersebut. Jika nantinya file gambar dipindahkan ke `docs/` di root folder, tinggal ubah path-nya menjadi `docs/...`.
